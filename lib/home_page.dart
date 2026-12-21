@@ -18,56 +18,124 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 40),
-              Stack(
-                children: [
-                  TextField(
-                    enabled: false,
-                    controller: TextEditingController(text: "Iraq , Baghdad"),
-                    decoration: InputDecoration(
-                      disabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: BorderSide(
-                          color: Color.fromRGBO(30, 30, 30, 1.0),
-                          width: 1,
-                        ),
-                      ),
-                      suffixIcon: IconButton(
-                        color: Colors.black,
-                        onPressed: () {
-                          //TODO: LATER ON
-                        },
-                        icon: Icon(Icons.edit_location_alt_outlined),
-                        iconSize: 32,
-                      ),
+      backgroundColor: Color(0xFF0597DC),
+      body: SafeArea(
+        bottom: false,
+        child: Container(
+          color: Colors.white,
+          height: double.infinity,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+                  decoration: BoxDecoration(
+                    color: Color(0xFF0597DC),
+                    borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(16),
                     ),
                   ),
-                ],
-              ),
-              CarouselImages(),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 20),
-                child: Text(
-                  'Other services',
-                  style: TextStyle(fontSize: 16),
+                  width: double.infinity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 80,
+                            height: 80,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 1.0,
+                              ),
+                              borderRadius: BorderRadius.circular(8.0),
+                              image: DecorationImage(
+                                image: AssetImage('images/test_image.png'),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  " Welcome",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                                SizedBox(height: 2),
+                                Text(
+                                  " USERNAME",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          Icon(
+                            Icons.notifications,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.location_on,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                          SizedBox(width: 4.0),
+                          const Text(
+                            "IRAQ, IQ",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(width: 4.0),
+                          const Icon(
+                            Icons.keyboard_arrow_down_rounded,
+                            color: Colors.white,
+                            size: 26,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 8.0),
+                CarouselImages(),
+                Text(
+                  'خدمات اخرى قد تعجبك',
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
                   textAlign: TextAlign.start,
                 ),
-              ),
-              OtherServicesCard(title: 'غسيل سيارات متنقل'),
-              OtherServicesCard(title: 'غسيل تانكيات'),
-              OtherServicesCard(title: 'تنظيف الواح شمسية'),
-              //OtherServicesCard(title: 'غسيل فرشات'),
-              //OtherServicesCard(title: 'تنظيف قنفات موقعي'),
-
-
-            ],
+                OtherServicesCard(title: " Title 1"),
+                OtherServicesCard(title: " Title 2"),
+                OtherServicesCard(title: " Title 3"),
+              ],
+            ),
           ),
         ),
       ),

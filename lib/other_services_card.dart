@@ -48,7 +48,8 @@ class _OtherServicesCardState extends State<OtherServicesCard> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     //crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.title,textAlign: TextAlign.end,)
+                      Text(widget.title,textAlign: TextAlign.end,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),)
                     ],
                   ),)
               )

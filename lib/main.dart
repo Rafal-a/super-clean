@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:super_clean/home_page.dart';
 import 'package:super_clean/login_page.dart';
 import 'package:super_clean/other_services_card.dart';
+import 'package:super_clean/pricing_plan_page.dart';
 import 'package:super_clean/sign_up.dart';
 
 void main() {
@@ -18,6 +19,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.blueAccent,
+          foregroundColor: Colors.white,
+        ),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home:  HomePage(),
@@ -39,7 +44,7 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.blueAccent,
         leading: IconButton(
           icon: Icon(Icons.menu, color: Colors.black87),
           onPressed: () {
