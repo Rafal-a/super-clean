@@ -4,6 +4,9 @@
 	<dict>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>UIBackgroundModes</key>
+		<key>NSLocationWhenInUseUsageDescription</key>
+        <string>This app needs your location to show local content in Iraq.</string>
 		<key>CFBundleDisplayName</key>
 		<string>Super Clean</string>
 		<key>CFBundleExecutable</key>

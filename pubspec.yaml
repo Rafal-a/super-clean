@@ -37,6 +37,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   carousel_slider: ^5.1.2
   geolocator: ^14.2.0
+  geocoding: ^5.1.0
 
 dev_dependencies:
   flutter_test:

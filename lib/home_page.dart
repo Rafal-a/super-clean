@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:super_clean/carousel_images.dart';
 import 'package:super_clean/other_services_card.dart';
+import 'package:geocoding/geocoding.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -10,11 +12,102 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  String _locationText = "Locating...";
+  bool _isLoading = true;
+
   @override
   void initState() {
     super.initState();
+    _fetchUserLocation();
+  }
+  Future<void> _fetchUserLocation() async {
+    try {
+      // 1. Check if GPS is on
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        throw Exception('GPS is disabled. Please turn it on.');
+      }
+
+      // 2. Check and request permissions
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          throw Exception('Location permissions are denied.');
+        }
+      }
+      if (permission == LocationPermission.deniedForever) {
+        throw Exception('Location permissions are permanently denied.');
+      }
+
+      // 3. Get the raw coordinates
+      Position position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      );
+
+      // 4. TRANSLATE coordinates (FIXED FOR v5.1.0)
+      // Create an instance of the Geocoding class
+      final Geocoding geocoding = Geocoding();
+
+      // Call the method on that instance
+      List<Placemark> placemarks = await geocoding.placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      // 5. Extract the city and country code
+      Placemark place = placemarks[0];
+      String city = place.locality ?? "Unknown City";
+      String countryCode = place.isoCountryCode ?? "IQ";
+
+      // 6. Update the UI with the real, dynamic location!
+      setState(() {
+        _locationText = "$city, $countryCode"; // This will now show "Baghdad, IQ"
+        _isLoading = false;
+      });
+
+    } catch (e) {
+      debugPrint("Location Error: $e");
+      setState(() {
+        _locationText = "Baghdad, IQ"; // Smart fallback
+        _isLoading = false;
+      });
+    }
   }
 
+  void _showingLocationPicker(){
+    showModalBottomSheet(context: context, shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20))
+    ),
+    builder: (context){
+      return Container(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+       mainAxisSize: MainAxisSize.min,
+       crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Center(
+              child: Text("Select Location:", style: TextStyle(
+                fontSize: 18.0 , fontWeight: FontWeight.bold
+              ),),
+            ),
+            SizedBox(height: 16.0),
+            ListTile(
+              leading: const Icon(Icons.my_location, color: Color(0xFF0597DC),),
+              title: Text("Use current location:"),
+              onTap: (){
+                Navigator.pop(context);
+                setState(()=> _isLoading =true);
+                _fetchUserLocation();
+              },
+            ),
+             const Divider(),
+          ],
+      ),
+      );
+    }
+    );
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -100,8 +193,8 @@ class _HomePageState extends State<HomePage> {
                             size: 28,
                           ),
                           SizedBox(width: 4.0),
-                          const Text(
-                            "IRAQ, IQ",
+                           Text(
+                            _locationText,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -109,10 +202,13 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                           SizedBox(width: 4.0),
-                          const Icon(
-                            Icons.keyboard_arrow_down_rounded,
+                          IconButton(
+                            icon:const Icon(Icons.keyboard_arrow_down_rounded),
                             color: Colors.white,
-                            size: 26,
+                            iconSize: 26,
+                            onPressed: (){
+                            _showingLocationPicker() ;
+                            },
                           ),
                         ],
                       ),
