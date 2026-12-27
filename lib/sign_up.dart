@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:super_clean/custom_text_field.dart';
+import 'package:super_clean/login_page.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -8,112 +10,82 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  bool showPassword = true; // Variable to control password visibility
+  bool showPassword = true; // control password visibility
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(20),
+          padding: EdgeInsets.all(14),
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 40),
+                SizedBox(height: 20),
                 Image.asset(
                   "images/sign_up_logo.png",
-                  width: 80,
-                  height: 80,
+                  width: 100,
+                  height: 100,
                   cacheHeight: 180,
                   cacheWidth: 180,
+                  fit: BoxFit.contain,
                 ),
+                SizedBox(height: 16),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 20),
                   child: Text(
                     "Sign Up",
-                    style: TextStyle(fontSize: 26),
+                    style: TextStyle(
+                      fontSize: 32,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
                     textAlign: TextAlign.start,
                   ),
                 ),
-                SizedBox(height: 30),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      labelText: "Name",
-                    ),
-                  ),
+                SizedBox(height: 40),
+                CustomTextField(
+                  hintText: 'name',
+                  keyboardType: TextInputType.text,
+                  isPassword: false,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) return 'Please enter your full name';
+                      return null;
+                    },
                 ),
                 SizedBox(height: 20),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      labelText: "Phone Number",
-                      hint: (Text(
-                        "07x xxx xxx",
-                        style: TextStyle(color: Colors.grey),
-                      )),
-                    ),
-                  ),
+                CustomTextField(
+                  isPassword: false,
+                  keyboardType: TextInputType.phone,
+                  hintText: 'Phone Number',
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return 'Please enter your phone number';
+                    return null;
+                  },
                 ),
                 SizedBox(height: 20),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: showPassword,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      labelText: "Password",
-                      suffixIcon: IconButton(
-                        onPressed: _passwordVisibility,
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                      ),
-                    ),
-                  ),
+                CustomTextField(
+                  hintText: 'Password',
+                  isPassword: true,
+                  keyboardType: TextInputType.text,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return 'Please enter a password';
+                    return null;
+                  },
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: 32),
                 FilledButton(
                   onPressed: () {
                     // TODO: LATER on
                   },
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all<Color>(
-                      const Color.fromARGB(255, 18, 110, 180),
-                    ),
-                    foregroundColor: WidgetStateProperty.all<Color>(
-                      Colors.white,
-                    ),
-                    fixedSize: WidgetStateProperty.all<Size>(Size(300, 50)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF0597DC),
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(double.infinity, 56), // Taller button = easier to tap
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                    textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   child: Text("Sign Up"),
                 ),
@@ -125,8 +97,10 @@ class _SignUpPageState extends State<SignUpPage> {
                     Text("Already have an account?"),
                     TextButton(
                       style: ButtonStyle(splashFactory: NoSplash.splashFactory),
-                      onPressed: () => {// TODO: LATER on
-                         },
+                      onPressed: () => {
+                        Navigator.push(context,
+                            MaterialPageRoute(builder: (context)=> LoginPage()))
+                      },
                       child: Text(
                         "LOGIN",
                         style: TextStyle(
@@ -143,12 +117,5 @@ class _SignUpPageState extends State<SignUpPage> {
         ),
       ),
     );
-  }
-
-  bool _passwordVisibility() {
-    setState(() {
-      showPassword = !showPassword; // Toggle password visibility
-    });
-    return showPassword;
   }
 }
