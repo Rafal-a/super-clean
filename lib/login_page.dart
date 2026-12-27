@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:super_clean/custom_text_field.dart';
+import 'package:super_clean/sign_up.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -13,74 +15,41 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(20),
+          padding: EdgeInsets.symmetric(horizontal: 24.0, vertical: 32.0),
           child: Center(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: 40),
                 Image.asset(
                   "images/sign_up_logo.png",
-                  width: 80,
-                  height: 80,
+                  width: 100,
+                  height: 100,
                   cacheHeight: 180,
                   cacheWidth: 180,
+                  fit: BoxFit.contain,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20),
-                  child: Text(
-                    "Login",
-                    style: TextStyle(fontSize: 26),
-                    textAlign: TextAlign.start,
-                  ),
+                SizedBox(height: 16,),
+                Text(
+                  "Login",
+                  style: TextStyle(fontSize: 26,
+                  fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 30),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    keyboardType: TextInputType.phone,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      labelText: "Phone Number",
-                      hint: Text(
-                        "07x xxx xxxx",
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ),
-                  ),
-                ),
+                SizedBox(height: 40),
+                CustomTextField(hintText: 'Phone number',isPassword: false, keyboardType: TextInputType.phone, validator: (value) {
+                  if (value == null || value.isEmpty) return 'Please enter your phone number';
+                  return null;
+                },),
                 SizedBox(height: 20),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: showPassword,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(color: Colors.blue),
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      labelText: "Password",
-                      suffixIcon: IconButton(
-                        onPressed: _passwordVisibility,
-                        icon: Icon(
-                          showPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                      ),
-                    ),
-                  ),
+                CustomTextField(
+                  hintText: 'Password',
+                  isPassword: true,
+                  keyboardType: TextInputType.text,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) return 'Please enter a password';
+                    return null;
+                  },
                 ),
                 Align(
                   alignment: Alignment.centerRight,
@@ -98,18 +67,16 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 FilledButton(
                   onPressed: () {
-                    // Handle sign-up button press
+                    // TODO: LATER on
                   },
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStateProperty.all<Color>(
-                      const Color.fromARGB(255, 18, 110, 180),
-                    ),
-                    foregroundColor: WidgetStateProperty.all<Color>(
-                      Colors.white,
-                    ),
-                    fixedSize: WidgetStateProperty.all<Size>(Size(300, 50)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF0597DC),
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(double.infinity, 56),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                    textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  child: Text("Log in"),
+                  child: Text('LOGIN'),
                 ),
                 SizedBox(height: 20),
                 Row(
@@ -118,7 +85,9 @@ class _LoginPageState extends State<LoginPage> {
                     Text("Don't have an account?"),
                     TextButton(
                       style: ButtonStyle(splashFactory: NoSplash.splashFactory),
-                      onPressed: () => {},
+                      onPressed: () => {
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=> SignUpPage()))
+                      },
                       child: Text(
                         "SIGN UP",
                         style: TextStyle(
@@ -135,12 +104,5 @@ class _LoginPageState extends State<LoginPage> {
         ),
       ),
     );
-  }
-
-  bool _passwordVisibility() {
-    setState(() {
-      showPassword = !showPassword; // Toggle password visibility
-    });
-    return showPassword;
   }
 }

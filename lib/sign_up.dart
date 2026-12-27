@@ -83,7 +83,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFF0597DC),
                     foregroundColor: Colors.white,
-                    minimumSize: const Size(double.infinity, 56), // Taller button = easier to tap
+                    minimumSize: const Size(double.infinity, 56),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
                     textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),

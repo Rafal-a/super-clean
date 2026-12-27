@@ -52,9 +52,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
          ,):null,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide(color: Color(0xFF126EB4), width: 2)
+          borderSide: BorderSide(color: Color(0xFF126EB4), width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.blue),
+          borderRadius: BorderRadius.circular(24),
+        ),
         )
-      ),
 
     );
   }
