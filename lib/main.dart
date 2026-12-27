@@ -4,6 +4,7 @@ import 'package:super_clean/home_page.dart';
 import 'package:super_clean/login_page.dart';
 import 'package:super_clean/other_services_card.dart';
 import 'package:super_clean/pricing_plan_page.dart';
+import 'package:super_clean/settings_page.dart';
 import 'package:super_clean/sign_up.dart';
 
 void main() {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
         ),
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:  BookingPage(),
+      home:  SettingsPage(),
     );
   }
 }
