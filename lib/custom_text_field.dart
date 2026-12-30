@@ -37,6 +37,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
+      textInputAction: TextInputAction.next,
       keyboardType: widget.keyboardType,
       obscureText: widget.isPassword? _obscureText:false,
       onChanged: widget.onChanged,

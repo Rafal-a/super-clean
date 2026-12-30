@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:super_clean/custom_text_field.dart';
+import 'package:super_clean/gender_options.dart';
 import 'package:super_clean/login_page.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -11,6 +12,7 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   bool showPassword = true; // control password visibility
+  GenderOptions? _genderSelected = GenderOptions.male;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +75,24 @@ class _SignUpPageState extends State<SignUpPage> {
                   validator: (value) {
                     if (value == null || value.isEmpty) return 'Please enter a password';
                     return null;
+                  },
+                ),
+                SizedBox(height: 16),
+                SegmentedButton<GenderOptions>(
+                  emptySelectionAllowed: true,
+                  segments:
+                    GenderOptions.values.map((_option){
+                      return ButtonSegment<GenderOptions>(
+                        value: _option,
+                        label: Text(_option.label),
+                        icon: Icon(_option.icon),
+                      );
+                    }).toList(),
+                   selected: _genderSelected != null ? {_genderSelected!} : {},
+                  onSelectionChanged: (Set<GenderOptions>newSelection){
+                    setState(() {
+                      _genderSelected = newSelection.isEmpty?null: newSelection.first;
+                    });
                   },
                 ),
                 SizedBox(height: 32),
