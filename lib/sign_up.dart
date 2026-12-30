@@ -12,7 +12,7 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   bool showPassword = true; // control password visibility
-  GenderOptions? _genderSelected = GenderOptions.male;
+  GenderOptions? _genderSelected = GenderOptions.preferNotToSay;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +95,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     });
                   },
                 ),
-                SizedBox(height: 32),
+                SizedBox(height: 20),
                 FilledButton(
                   onPressed: () {
                     // TODO: LATER on
@@ -109,7 +109,6 @@ class _SignUpPageState extends State<SignUpPage> {
                   ),
                   child: Text("Sign Up"),
                 ),
-                SizedBox(height: 20),
                 SizedBox(height: 20.0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,

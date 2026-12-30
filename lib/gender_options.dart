@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 enum GenderOptions {
   female('Female', Icons.woman_outlined),
-  male('Male', Icons.man);
+  male('Male', Icons.man),
+  preferNotToSay('Prefer not to say', Icons.question_mark_outlined);
 
 
   final String label;
