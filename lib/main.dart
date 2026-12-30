@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:super_clean/sign_up.dart';
 
+import 'app_router.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -11,17 +13,14 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
+      title: 'Super Clean',
       theme: ThemeData(
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.blueAccent,
-          foregroundColor: Colors.white,
-        ),
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFF126EB4)),
+        useMaterial3: true,
       ),
-      home:  SignUpPage(),
+      routerConfig: appRouter,
     );
   }
 }

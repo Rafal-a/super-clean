@@ -4,6 +4,8 @@ import 'package:super_clean/carousel_images.dart';
 import 'package:super_clean/other_services_card.dart';
 import 'package:geocoding/geocoding.dart';
 
+import 'Custom widgets/bottom_nav_bar.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -234,24 +236,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        elevation: 5,
-        selectedItemColor: Color.fromRGBO(31, 170, 205, 1.0),
-        iconSize: 28,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded),
-            label: "Home",
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.credit_card),
-            label: "Price Plan",
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.history), label: "History"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-        ],
+       // MainBottomNavBar(currentIndex: 1, onTap: (int value) {  },),
       ),
     );
   }
